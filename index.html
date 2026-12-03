@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portfolio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Student portfolio generator</h1>
+    <form>
+      <!-- Learner's details -->
+      <fieldset>
+        <legend>Learner Details</legend>
+        <label for="fname">Full name</label> <br />
+        <input type="text" id="fname" name="fname" required /> <br />
+        <label for="admno">Admission number</label> <br />
+        <input
+          type="text"
+          id="admno"
+          name="admno"
+          inputmode="numeric"
+          pattern="[0-9]+"
+          required
+        />
+        <br />
+        <label for="assno">Assessment number</label> <br />
+        <input type="text" id="assno" name="assno" required /> <br />
+        <p>Gender</p>
+        <input type="radio" id="male" name="gender" value="Male" required />
+        <label for="male">Male</label> <br />
+        <input type="radio" id="female" name="gender" value="Female" required />
+        <label for="female">Female</label> <br />
+        <br />
+
+        <!-- Grade selection -->
+        <label for="grade">Grade</label> <br />
+        <select name="grade" id="grade" required>
+          <option value="">Select</option>
+          <option value="Grade 10">Grade 10</option>
+          <option value="Grade 11">Grade 11</option>
+          <option value="Grade 12">Grade 12</option>
+        </select>
+        <br />
+        <br />
+        <!-- Pathway selection -->
+        <label for="pathway">Pathway</label> <br />
+        <select id="pathway" name="pathway" required>
+          <option value="">Select</option>
+          <option value="STEM">STEM</option>
+          <option value="Social Science">Social Science</option>
+          <option value="Arts and Sport Science">Arts and Sport Science</option>
+        </select>
+      </fieldset>
+      <!-- End learner's details -->
+
+      <!-- Add task section-->
+
+      <fieldset>
+        <legend>Add Task</legend>
+        <label for="subject">Subject</label><br />
+        <select id="subject" name="subject">
+          <option value="">Select</option>
+          <option value="English">English</option>
+          <option value="Kiswahili">Kiswahili</option>
+          <option value="Essential Mathematics">Essential Mathematics</option>
+          <option value="Core Mathematics">Core Mathematics</option>
+          <option value="Biology">Biology</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Physics">Physics</option>
+          <option value="Business">Business</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Arabic">Arabic</option>
+          <option value="History">History</option>
+          <option value="Geography">Geography</option>
+          <option value="IRE">IRE</option>
+          <option value="ICT">ICT</option>
+          <option value="Literature">Literature</option>
+          <option value="CLS">CLS</option>
+        </select>
+        <br />
+        <br />
+        <label for="task-number">Task number</label> <br />
+        <input
+          type="text"
+          id="task-number"
+          name="task-number"
+          inputmode="numeric"
+          pattern="[0-9]+"
+        />
+        <br />
+        <label for="task-title">Task title</label> <br />
+        <input type="text" id="task-title" name="task-title" />
+        <p>Work type</p>
+        <input
+          type="radio"
+          id="individual"
+          name="worktype"
+          value="Individual"
+        />
+        <label for="individual">Individual</label> <br />
+        <input type="radio" id="group" name="worktype" value="Group" />
+        <label for="group">Group</label>
+        <!-- The div below is hidden-->
+        <div id="group-fields" class="hidden">
+          <label for="group-name">Group name</label> <br />
+          <input type="text" id="group-name" name="group-name" /> <br />
+          <label for="group-number">Group number</label> <br />
+          <input type="text" id="group-number" name="group-number" />
+        </div>
+        <br />
+        <br />
+        <button type="button" id="add-task">Add task</button>
+        <!-- JavaScript fills this list with added tasks -->
+        <div>
+          <ul id="task-list"></ul>
+        </div>
+      </fieldset>
+      <!-- End add task section-->
+      <br />
+      <br />
+      <button type="submit">Create portfolio</button>
+    </form>
+
+    <script src="script.js"></script>
+  </body>
+</html>
