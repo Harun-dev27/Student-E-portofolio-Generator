@@ -24,19 +24,28 @@ workType.forEach(function (radio) {
 });
 
 addTaskButton.addEventListener("click", function () {
-  const subject = subjectSelect.value;
+  const subject = subjectSelect.value.trim();
   console.log("Subject: ", subject);
-  const taskNum = taskNumber.value;
+  const taskNum = taskNumber.value.trim();
   console.log("Task number: ", taskNum);
-  const title = taskTitle.value;
+  const title = taskTitle.value.trim();
   console.log("Task title: ", title);
   const type = document.querySelector('input[name="worktype"]:checked');
+
+  if (subject === "" || taskNum === "" || title === "") {
+    alert("Kindly fill all the fields");
+    return;
+  }
   if (type === null) {
     alert("Kindly choose Individual or Group.");
     return;
   } else if (type.value === "Group") {
-    const groupname = groupName.value;
-    const groupnumber = groupNumber.value;
+    const groupname = groupName.value.trim();
+    const groupnumber = groupNumber.value.trim();
+    if (groupname === "" || groupnumber === "") {
+      alert("Kindly fill the group name and number");
+      return;
+    }
     console.log("Work type: ", type.value);
     console.log("Group name: ", groupname);
     console.log("Group number: ", groupnumber);
@@ -60,26 +69,6 @@ addTaskButton.addEventListener("click", function () {
     console.log(tasks);
   }
   taskList.textContent = "";
-  tasks.forEach(function (details) {
-    const li = document.createElement("li");
-    li.textContent =
-      details.subject +
-      " - " +
-      details.number +
-      " : " +
-      details.title +
-      " ( " +
-      details.type +
-      " ) ";
-    if (details.type === "Group") {
-      li.textContent +=
-        "| Group name:  " +
-        details.groupName +
-        " | Group number: " +
-        details.groupNumber;
-    }
-    taskList.appendChild(li);
-  });
 
   subjectSelect.value = "";
   taskNumber.value = "";
@@ -91,4 +80,31 @@ addTaskButton.addEventListener("click", function () {
     radio.checked = false;
   });
   groupFields.classList.add("hidden");
+  const subjects = [];
+  tasks.forEach(function (task) {
+    if (!subjects.includes(task.subject)) {
+      subjects.push(task.subject);
+    }
+  });
+  console.log(subjects);
+  subjects.forEach(function (subjectName) {
+    const h4 = document.createElement("h4");
+    h4.textContent = subjectName;
+    taskList.appendChild(h4);
+    tasks.forEach(function (t) {
+      if (t.subject === subjectName) {
+        const li = document.createElement("li");
+        li.textContent = t.number + " - " + t.title + "  ( " + t.type + " )";
+        if (t.type === "Group") {
+          li.textContent +=
+            " Group name: " +
+            t.groupName +
+            " | " +
+            "Group number: " +
+            t.groupNumber;
+        }
+        taskList.appendChild(li);
+      }
+    });
+  });
 });
