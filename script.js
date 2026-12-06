@@ -1,6 +1,13 @@
 // Selectors
+const fullName = document.querySelector("#fname");
+const admissionNumber = document.querySelector("#admno");
+const assessmentNumber = document.querySelector("#assno");
+const gender = document.querySelectorAll('input[name="gender"]');
+const grade = document.querySelector("#grade");
+const pathWay = document.querySelector("#pathway");
 const groupFields = document.querySelector("#group-fields");
 const workType = document.querySelectorAll('input[name="worktype"]');
+const learnerDetails = document.querySelector("#learners-details");
 const addTaskButton = document.querySelector("#add-task");
 const taskList = document.querySelector("#task-list");
 const subjectSelect = document.querySelector("#subject");
@@ -8,9 +15,11 @@ const taskNumber = document.querySelector("#task-number");
 const taskTitle = document.querySelector("#task-title");
 const groupName = document.querySelector("#group-name");
 const groupNumber = document.querySelector("#group-number");
+const submitForm = document.querySelector("#portfolio");
 
 // Data
 const tasks = [];
+const learners = [];
 
 // Show the group fields only when "Group" is chosen
 workType.forEach(function (radio) {
@@ -106,5 +115,63 @@ addTaskButton.addEventListener("click", function () {
         taskList.appendChild(li);
       }
     });
+  });
+});
+
+submitForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  console.log("Submitted");
+  if (tasks.length === 0) {
+    alert("Kindly add the task.");
+
+    return;
+  }
+  const fullname = fullName.value.trim();
+  console.log("Full name: ", fullname);
+  const admNumber = admissionNumber.value.trim();
+  console.log("Admission number: ", admNumber);
+  const assNumber = assessmentNumber.value.trim();
+  console.log("Assessment number: ", assNumber);
+  const genderGroup = document.querySelector('input[name="gender"]:checked');
+  console.log("Gender: ", genderGroup.value);
+  const gradeLevel = grade.value;
+  console.log("Grade: ", gradeLevel);
+  const pathway = pathWay.value;
+  console.log("Pathway: ", pathway);
+
+  learners.push({
+    fullname: fullname,
+    admNumber: admNumber,
+    assNumber: assNumber,
+    gender: genderGroup.value,
+    gradeLevel: gradeLevel,
+    pathway: pathway,
+    tasks: [...tasks],
+  });
+  console.log(learners);
+  learnerDetails.textContent = "";
+
+  learners.forEach(function (details) {
+    const li = document.createElement("li");
+    li.textContent =
+      "Full Name: " +
+      details.fullname +
+      " | " +
+      "Adm no: " +
+      details.admNumber +
+      " | " +
+      "Assessment no: " +
+      details.assNumber +
+      " | " +
+      "Gender: " +
+      details.gender +
+      " | " +
+      "Grade: " +
+      details.gradeLevel +
+      " | " +
+      "Pathway: " +
+      details.pathway;
+
+    learnerDetails.appendChild(li);
   });
 });

@@ -9,7 +9,7 @@
   </head>
   <body>
     <h1>Student portfolio generator</h1>
-    <form>
+    <form id="portfolio">
       <!-- Learner's details -->
       <fieldset>
         <legend>Learner Details</legend>
@@ -114,13 +114,14 @@
         <button type="button" id="add-task">Add task</button>
         <!-- JavaScript fills this list with added tasks -->
         <div>
+          <ul id="learners-details"></ul>
           <ul id="task-list"></ul>
         </div>
       </fieldset>
       <!-- End add task section-->
       <br />
       <br />
-      <button type="submit">Create portfolio</button>
+      <button type="submit" id="create-portfolio-btn">Create portfolio</button>
     </form>
 
     <script src="script.js"></script>
