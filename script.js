@@ -16,6 +16,7 @@ const taskTitle = document.querySelector("#task-title");
 const groupName = document.querySelector("#group-name");
 const groupNumber = document.querySelector("#group-number");
 const submitForm = document.querySelector("#portfolio");
+const submitButton = document.querySelector("#submit-btn");
 
 // Data
 const tasks = [];
@@ -172,6 +173,21 @@ submitForm.addEventListener("submit", function (event) {
       "Pathway: " +
       details.pathway;
 
+    const taskCount = details.tasks.length;
+
+    const learnerSubjects = [];
+    details.tasks.forEach(function (task) {
+      if (!learnerSubjects.includes(task.subject)) {
+        learnerSubjects.push(task.subject);
+      }
+    });
+    li.textContent +=
+      " | Task: " + taskCount + "| Subjects: " + learnerSubjects.join(", ");
     learnerDetails.appendChild(li);
   });
+
+  submitForm.reset();
+  tasks.length = 0;
+  taskList.textContent = "";
+  groupFields.classList.add("hidden");
 });
